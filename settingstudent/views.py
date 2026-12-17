@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.http import HttpResponse
-from .models import *
+from .models import Studentsignup
 import random
 from django.core.mail import send_mail
 from django.conf import settings as django_settings
