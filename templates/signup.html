@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacePro - Sign Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/loginsignup.css' %}">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-slate-50 flex items-center justify-center p-4 antialiased text-slate-800">
+{% csrf_token %}
+
+    <main class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row h-auto min-h-[600px]">
+        
+        <!-- Left Side: Branding / Info Panel -->
+        <div class="w-full md:w-5/12 bg-gradient-to-br from-primary-600 to-primary-900 p-8 md:p-12 text-white flex flex-col justify-between relative overflow-hidden flex-shrink-0">
+            <!-- Decorative Background Elements -->
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-5"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-white opacity-5"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center mb-8">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center mr-3 shadow-md">
+                        <i class="fa-solid fa-graduation-cap text-primary-700 text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight">PlacePro</span>
+                </div>
+                
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 leading-tight">Your Career,<br>Data-Driven.</h1>
+                <p class="text-primary-100 text-sm md:text-base mb-8 max-w-sm">
+                    Access predictive insights, analyze your placement probability, and discover targeted recommendations to secure your dream role.
+                </p>
+            </div>
+            
+            <div class="relative z-10 hidden md:block">
+                <div class="bg-primary-800/50 backdrop-blur-sm border border-primary-500/30 p-4 rounded-xl">
+                    <div class="flex items-center mb-2">
+                        <div class="flex -space-x-2 mr-3">
+                            <img class="w-8 h-8 rounded-full border-2 border-primary-800" src="https://placehold.co/32x32/dbeafe/1e3a8a?text=A" alt="Avatar">
+                            <img class="w-8 h-8 rounded-full border-2 border-primary-800" src="https://placehold.co/32x32/bfdbfe/1d4ed8?text=B" alt="Avatar">
+                            <img class="w-8 h-8 rounded-full border-2 border-primary-800" src="https://placehold.co/32x32/93c5fd/1e40af?text=C" alt="Avatar">
+                        </div>
+                        <p class="text-sm font-medium">Join 5,000+ students</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Forms Container -->
+        <div class="w-full md:w-7/12 p-8 md:p-12 relative flex flex-col justify-center bg-white overflow-y-auto">
+            
+            <!-- SIGNUP VIEW -->
+            <div class="w-full max-w-md mx-auto animate-fade-in">
+                <div class="mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-2">Create Account</h2>
+                    <p class="text-slate-500 text-sm">Join PlacePro to predict and improve your placements.</p>
+                </div>
+                {% if messages %}
+                    <div class="mb-4">
+                        {% for message in messages %}
+                            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                                <span class="block sm:inline">{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form class="space-y-4" action="{% url 'signup' %}" method='POST'>
+                    {% csrf_token %}
+                    <!-- Grid for Name and ID -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-regular fa-user"></i>
+                                </div>
+                                <input type="text" name="fullname" required
+                                    class="pl-10 w-full py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-slate-700 text-sm" placeholder="John Doe">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">University ID</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                <input type="text" name="universityid" required
+                                    class="pl-10 w-full py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-slate-700 text-sm" placeholder="e.g. 21BCE1001">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch Dropdown -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Degree / Branch</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-code-branch"></i>
+                            </div>
+                            <select required name="degree" class="pl-10 w-full py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-slate-700 text-sm cursor-pointer appearance-none">
+                                <option value="" disabled selected>Select your branch</option>
+                                <option value="CSE">Computer Science Engineering</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="ECE">Electronics & Communication</option>
+                                <option value="MECH">Mechanical Engineering</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Email Address</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <input type="email" required name="email"
+                                class="pl-10 w-full py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-slate-700 text-sm" placeholder="student@university.edu">
+                        </div>
+                    </div>
+
+                    <!-- Passwords Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <input type="password" name="password" required minlength="8"
+                                    class="pl-10 w-full py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-slate-700 text-sm" placeholder="••••••••">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Confirm Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <input type="password" name="confirm_password" required minlength="8"
+                                    class="pl-10 w-full py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-slate-700 text-sm" placeholder="••••••••">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2.5 px-4 rounded-lg shadow-sm shadow-primary-500/30 transition-all flex justify-center items-center mt-4">
+                        <span>Create Account</span>
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-slate-500">
+                        Already have an account? 
+                        <a href="{% url 'login' %}" class="font-bold text-primary-600 hover:text-primary-700 hover:underline transition-all ml-1">
+                            Sign In
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

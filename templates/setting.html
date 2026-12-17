@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Predictor - Settings</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Toast Animation Classes */
+        .toast-enter {
+            transform: translateY(0) !important;
+            opacity: 1 !important;
+        }
+
+        /* Custom Toggle Switch Styles handled mostly by Tailwind Peer classes, but adding smooth transition */
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden text-slate-800 antialiased">
+{% csrf_token %}
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col h-full shadow-sm z-10 flex-shrink-0">
+        <div class="h-16 flex items-center px-6 border-b border-slate-100">
+            <i class="fa-solid fa-graduation-cap text-primary-600 text-2xl mr-3"></i>
+            <span class="text-xl font-bold text-slate-800 tracking-tight">Place<span
+                    class="text-primary-600">Pro</span></span>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="{% url 'main' %}"
+                class="flex items-center px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-lg font-medium transition-colors">
+                <i class="fa-solid fa-chart-pie w-6 text-center"></i> Dashboard
+            </a>
+            <a href="history.html"
+                class="flex items-center px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-lg font-medium transition-colors">
+                <i class="fa-solid fa-clock-rotate-left w-6 text-center"></i> History
+            </a>
+            <a href="{% url 'adminpannel' %}"
+                class="flex items-center px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-lg font-medium transition-colors">
+                <i class="fa-solid fa-shield-halved w-6 text-center"></i> admin panel
+            </a>
+            <!-- Active State for Settings -->
+            <a href="{% url 'setting' %}"
+                class="flex items-center px-3 py-2.5 bg-primary-50 text-primary-700 rounded-lg font-medium transition-colors">
+                <i class="fa-solid fa-gear w-6 text-center"></i> Settings
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-100">
+            <div class="flex items-center px-3 py-2">
+                <div
+                    class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold mr-3">
+                    JD
+                </div>
+                <div>
+                    <p class="text-sm font-semibold text-slate-700">{{ data1.name }}</p>
+                    <p class="text-xs text-slate-500">{{ data1.degree }}</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative bg-slate-50">
+        <!-- Mobile Header -->
+        <header
+            class="md:hidden h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 shadow-sm flex-shrink-0">
+            <div class="flex items-center">
+                <i class="fa-solid fa-graduation-cap text-primary-600 text-xl mr-2"></i>
+                <span class="text-lg font-bold text-slate-800">PlacePro</span>
+            </div>
+            <button class="text-slate-500 hover:text-slate-700 p-2">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </header>
+
+        <!-- Content Scroll Area -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8 w-full">
+            <div class="max-w-4xl mx-auto pb-20">
+
+                <!-- Page Header -->
+                <div class="mb-8">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Portal Settings</h1>
+                    <p class="text-slate-500">Manage your preferences, privacy, and default academic configurations.</p>
+                </div>
+
+                <!-- Settings Container -->
+                <div class="space-y-6">
+
+                    <!-- 1. Appearance Section -->
+                    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center">
+                            <i class="fa-solid fa-palette text-primary-500 mr-3 text-lg"></i>
+                            <h2 class="text-lg font-semibold text-slate-800">Appearance</h2>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- Toggle Item -->
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-700">Dark Mode</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Switch between light and dark themes.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all toggle-dot peer-checked:bg-primary-600">
+                                    </div>
+                                </label>
+                            </div>
+                            <hr class="border-slate-100">
+                            <!-- Select Item -->
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-700">Interface Scale</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Adjust the overall size of UI elements.</p>
+                                </div>
+                                <select
+                                    class="py-2 px-3 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm text-slate-700 cursor-pointer">
+                                    <option>Compact</option>
+                                    <option selected>Default</option>
+                                    <option>Large</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. Notification Preferences -->
+                    <!-- <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center">
+                            <i class="fa-regular fa-bell text-primary-500 mr-3 text-lg"></i>
+                            <h2 class="text-lg font-semibold text-slate-800">Notification Preferences</h2>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-700">Placement Drive Alerts</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Get notified when new companies visit the
+                                        campus.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all toggle-dot peer-checked:bg-primary-600">
+                                    </div>
+                                </label>
+                            </div>
+                            <hr class="border-slate-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-700">Interview Reminders</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Receive email reminders 24 hours before
+                                        scheduled interviews.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all toggle-dot peer-checked:bg-primary-600">
+                                    </div>
+                                </label>
+                            </div>
+                            <hr class="border-slate-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-700">System Updates</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Platform maintenance and feature rollout
+                                        announcements.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all toggle-dot peer-checked:bg-primary-600">
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </section> -->
+
+                    <!-- 3. Privacy & Visibility -->
+                    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center">
+                            <i class="fa-solid fa-lock text-primary-500 mr-3 text-lg"></i>
+                            <h2 class="text-lg font-semibold text-slate-800">Privacy & Visibility</h2>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-700">Profile Visibility</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Allow registered recruiters to view your base
+                                        profile.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all toggle-dot peer-checked:bg-primary-600">
+                                    </div>
+                                </label>
+                            </div>
+                            <hr class="border-slate-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-700">Share Academic Scores</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Automatically include CGPA in your public
+                                        portfolio.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all toggle-dot peer-checked:bg-primary-600">
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 4. Account & Academic Defaults -->
+                    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center">
+                            <i class="fa-solid fa-user-graduate text-primary-500 mr-3 text-lg"></i>
+                            <h2 class="text-lg font-semibold text-slate-800">Academic Defaults</h2>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Default
+                                        Branch</label>
+                                    <select
+                                        class="w-full py-2 px-3 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm text-slate-700">
+                                        <option selected>Computer Science Engineering</option>
+                                        <option>Information Technology</option>
+                                        <option>Electronics & Comm.</option>
+                                        <option>Mechanical Engineering</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Graduation
+                                        Year</label>
+                                    <select
+                                        class="w-full py-2 px-3 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm text-slate-700">
+                                        <option>2024</option>
+                                        <option>2025</option>
+                                        <option selected>2026</option>
+                                        <option>2027</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <hr class="border-slate-100 mb-6">
+                            <div>
+                                <h3 class="text-sm font-semibold text-slate-700 mb-3">Resume & Portfolio</h3>
+                                <div
+                                    class="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-lg border-dashed">
+                                    <div class="flex items-center">
+                                        <i class="fa-solid fa-file-pdf text-red-500 text-2xl mr-3"></i>
+                                        
+                                        <label for="resumeFile"
+                                            class="text-primary-600 hover:text-primary-700 text-sm font-medium bg-primary-50 hover:bg-primary-100 px-3 py-1.5 rounded transition-colors">
+                                            <input type="file"  id="resumeFile">
+                                        </label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Save Actions -->
+                <div class="mt-8 flex justify-end pb-8">
+                    <button type="button"
+                        class="px-6 py-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg font-medium mr-4 transition-colors">
+                        Cancel
+                    </button>
+                    <button id="saveSettingsBtn" type="button"
+                        class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-semibold shadow-sm shadow-primary-500/30 transition-all flex items-center">
+                        <i class="fa-solid fa-check mr-2"></i> Save Changes
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification"
+        class="fixed bottom-6 right-6 bg-slate-800 text-white px-5 py-3.5 rounded-lg shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center pointer-events-none">
+        <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center mr-3 text-green-400">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="text-sm font-bold">Success</p>
+            <p class="text-xs text-slate-300">Settings have been updated.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const saveBtn = document.getElementById('saveSettingsBtn');
+            const toast = document.getElementById('toastNotification');
+            let toastTimeout;
+
+            saveBtn.addEventListener('click', () => {
+                // Change button state to show loading briefly
+                const originalContent = saveBtn.innerHTML;
+                saveBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Saving...';
+                saveBtn.disabled = true;
+                saveBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+                // Simulate network request
+                setTimeout(() => {
+                    // Reset button
+                    saveBtn.innerHTML = originalContent;
+                    saveBtn.disabled = false;
+                    saveBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+
+                    // Show Toast
+                    clearTimeout(toastTimeout);
+                    toast.classList.add('toast-enter');
+
+                    // Hide Toast after 3 seconds
+                    toastTimeout = setTimeout(() => {
+                        toast.classList.remove('toast-enter');
+                    }, 3000);
+
+                }, 800);
+            });
+        });
+    </script>
+</body>
+
+</html>
