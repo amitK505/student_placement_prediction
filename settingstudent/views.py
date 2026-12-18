@@ -1,5 +1,3 @@
-
-
 from django.shortcuts import render,redirect,get_object_or_404
 from django.urls import path
 from django.contrib.auth import authenticate, login, logout
@@ -11,6 +9,7 @@ from .models import Studentsignup
 import random
 from django.core.mail import send_mail
 from django.conf import settings as django_settings
+from django.contrib.auth.hashers import make_password, check_password
 
 
 # Create your views here.
@@ -24,10 +23,13 @@ def loginn(request):
         request.session['gmail']=data.email
         request.session['degree']=data.degree
         request.session['universityid']=data.universityid
-
-
-        if Studentsignup.objects.filter(email=email,password=password).exists():
-            return redirect("main")
+        if Studentsignup.objects.filter(email=email).exists():
+            user = Studentsignup.objects.get(email=email)
+            if check_password(password, user.password):
+                return redirect("main")
+            else:
+                messages.error(request, "Invalid  password.")
+                return redirect("login")
         else:
             messages.error(request, "Invalid email or password.")
             return redirect("login")
@@ -57,7 +59,8 @@ def signup(request):
             messages.error(request, "Email already exists.")
             return redirect("signup")
         else:
-            create_entry=Studentsignup.objects.create(name=name,universityid=universityid,email=email,password=password,degree=degree)
+            hashed_password = make_password(password)
+            create_entry=Studentsignup.objects.create(name=name,universityid=universityid,email=email,password=hashed_password,degree=degree)
             create_entry.save()
             return redirect("login")
     return render(request,'signup.html')
@@ -89,7 +92,7 @@ def otpverification(request):
         otp=str(enterotp).strip()
         email=request.session.get('email')
         new_password=request.session.get('new_password')
-        
+        c=make_password(new_password)
         
         if otp!=str(validotp):
             messages.error(request, "Invalid OTP.")
@@ -98,7 +101,7 @@ def otpverification(request):
                 if Studentsignup.objects.filter(email=email).exists():
 
                     data=Studentsignup.objects.get(email=email)
-                    data.password=new_password
+                    data.password=c
                     data.save()
                     return redirect("login")
         
