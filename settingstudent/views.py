@@ -18,12 +18,13 @@ def loginn(request):
     if request.method=='POST':
         email=request.POST.get("emailaddress")
         password=request.POST.get("passwordemail")
-        data=get_object_or_404(Studentsignup,email=email)  # getting data from database  to all data by email
-        request.session['name']=data.name
-        request.session['gmail']=data.email
-        request.session['degree']=data.degree
-        request.session['universityid']=data.universityid
+        
         if Studentsignup.objects.filter(email=email).exists():
+            data=get_object_or_404(Studentsignup,email=email)  # getting data from database  to all data by email
+            request.session['name']=data.name
+            request.session['gmail']=data.email
+            request.session['degree']=data.degree
+            request.session['universityid']=data.universityid
             user = Studentsignup.objects.get(email=email)
             if check_password(password, user.password):
                 return redirect("main")
